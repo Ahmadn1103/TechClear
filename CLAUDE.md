@@ -1,43 +1,28 @@
 @AGENTS.md
 
-# TechClear — Project Reference
+# Tech Clear — Project Reference
 
 ## Overview
-TechClear is a Next.js 16 (App Router) landing site and enrollment platform for an 8-week IT workforce training program called the **PM + AI Flagship Program**. It combines SAFe Scrum Master 6.0 certification with AI tooling for IT professionals.
+Tech Clear (always two words in copy) is a Next.js 16 (App Router) site. As of Phase 1 (requirements v2.1, `docs/scope/website-update-v2.1.md`) the homepage is **B2B-first**: custom AI agents and automation for startups and small/local businesses in the DMV. The PM + AI Flagship Program (bootcamp) lives on its own page, with no price shown.
 
-**Live domain target:** `https://techclear.io`  
+**Live domain:** `https://techclear.org` (canonical)  
 **Internal contact email:** `contact@techclear.org`  
-**Stack:** Next.js 16.2.6 · React 19 · TypeScript 5 · Tailwind CSS 4 · Framer Motion · Stripe · HubSpot · Resend · qrcode.react
+**Stack:** Next.js 16.2.6 · React 19 · TypeScript 5 · Tailwind CSS 4 · Framer Motion · HubSpot · Resend
 
----
-
-## Page Sections (app/page.tsx)
-
-| Section ID   | Label             | Description                                                        |
-|--------------|-------------------|--------------------------------------------------------------------|
-| `#hero`      | Hero              | Full-screen opener, animated diagonal grid + orbs, 3 CTAs          |
-| `#about`     | About Us          | 3-column About / Mission / Vision cards (no CTA buttons)           |
-| `#services`  | Our Solution      | 3 numbered pain points + 4 service feature cards                   |
-| `#bootcamp`  | Flagship Program  | 8-week PM + AI program detail + bootcamp image                     |
-| `#enroll`    | Enroll            | Pricing card — $3,000 one-time payment                             |
-| —            | Early Access QR   | QR code section between Enroll and Contact (links to #waitlist)    |
-| `#waitlist`  | Contact           | Waitlist/intake form → HubSpot + Resend; QR code in left column   |
-
-**Footer** mirrors the header nav exactly: About Us · Our Solution · Flagship Program · Enroll · Contact.
+Site-wide constants (site name/URL, contact email, social links, discovery-call URL, `NAV_LINKS`, homepage `SECTION_IDS`) live in `lib/site.ts`. Every discovery-call button uses `components/site/DiscoveryCallButton.tsx` (opens the Calendly/Zoom event directly in a new tab). Shared chrome: `components/site/SiteHeader.tsx`, `SiteFooter.tsx`. `LegacyAnchorRedirect.tsx` sends old `/#bootcamp`, `/#waitlist`, `/#enroll` hashes to `/bootcamp` (mounted on `/`).
 
 ---
 
 ## Routes
 
-| Route                          | Purpose                                                            |
-|-------------------------------|--------------------------------------------------------------------|
-| `/`                           | Main landing page                                                  |
-| `/register`                   | Enrollment page — redirects directly to Stripe Payment Link        |
-| `/register/success`           | Post-Stripe payment confirmation page                              |
-| `/api/waitlist`               | POST — contact intake → HubSpot + Resend                          |
-| `/api/webhooks/stripe`        | POST — Stripe webhook; upgrades HubSpot lifecycle on pay           |
+| Route          | Purpose                                                                 |
+|----------------|-------------------------------------------------------------------------|
+| `/`            | B2B homepage (sections in `components/home/*`, ids from `SECTION_IDS`)  |
+| `/bootcamp`    | PM + AI Flagship Program page + bootcamp interest form                  |
+| `/api/forms/*` | Form submissions (B2B inquiry, bootcamp interest) via HubSpot Forms API |
+| `/vsl`, `/register`, `/register/success` | Legacy pages, left in place                           |
 
-> `/api/enroll` was removed — enrollment now uses a Stripe Payment Link directly.
+Forms are submitted through the HubSpot Forms API (`lib/hubspot-forms.ts`) so each submission creates/updates a contact with the correct `lead_source`.
 
 ---
 

@@ -9,6 +9,10 @@
   --font-playfair: var(--font-playfair), ui-serif, Georgia, serif;
 }
 
+html {
+  scroll-padding-top: 6rem; /* fixed header */
+}
+
 .text-balance {
   text-wrap: balance;
 }

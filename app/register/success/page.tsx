@@ -98,7 +98,7 @@ export default function EnrollmentSuccessPage() {
             href="/"
             className="group inline-flex items-center gap-3 bg-white text-black px-10 py-5 font-bold text-[13px] tracking-[0.15em] uppercase hover:bg-zinc-200 transition-colors rounded-none"
           >
-            Back to TechClear
+            Back to Tech Clear
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </motion.div>

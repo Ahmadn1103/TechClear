@@ -14,7 +14,7 @@ export default function RegisterPage() {
           className="inline-flex items-center gap-2 text-white hover:text-white/70 text-sm tracking-widest uppercase mb-16 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to TechClear
+          Back to Tech Clear
         </Link>
 
         <p className="text-sm tracking-[0.2em] uppercase text-white mb-4">Enrollment</p>

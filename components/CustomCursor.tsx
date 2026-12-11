@@ -1,9 +1,13 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import { motion, useSpring, useMotionValue } from 'framer-motion'
 
 export default function CustomCursor() {
+  // Form-heavy pages use the native cursor (see .no-custom-cursor in globals.css)
+  const pathname = usePathname()
+  const nativeCursor = pathname?.startsWith('/bootcamp') ?? false
   const [mounted, setMounted] = useState(false)
   const [isTouch, setIsTouch] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
@@ -59,7 +63,7 @@ export default function CustomCursor() {
     }
   }, [mounted, isTouch, cursorX, cursorY])
 
-  if (!mounted || isTouch) return null
+  if (!mounted || isTouch || nativeCursor) return null
 
   return (
     <>

@@ -23,7 +23,7 @@ export async function sendWaitlistConfirmation(to: string, firstName: string, in
     const response = await resend.emails.send({
       from: FROM_ADDRESS,
       to: [to, 'contact@techclear.org'],
-      subject: "We've received your message — TechClear",
+      subject: "We've received your message — Tech Clear",
       html: `
         <!DOCTYPE html>
         <html>
@@ -33,11 +33,11 @@ export async function sendWaitlistConfirmation(to: string, firstName: string, in
           </head>
           <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
             <h2 style="color: #1a1a2e;">Hi ${firstName},</h2>
-            <p>Thanks for reaching out to <strong>TechClear</strong>. We've received your message regarding <strong>${interestLabel}</strong>, and our team will get back to you shortly.</p>
+            <p>Thanks for reaching out to <strong>Tech Clear</strong>. We've received your message regarding <strong>${interestLabel}</strong>, and our team will get back to you shortly.</p>
             <p>If your inquiry is time-sensitive, you can reply directly to this email and we'll prioritize it.</p>
             <br />
             <p>Talk soon,</p>
-            <p><strong>The TechClear Team</strong></p>
+            <p><strong>The Tech Clear Team</strong></p>
           </body>
         </html>
       `,
@@ -58,7 +58,7 @@ export async function sendEnrollmentReceipt(
     const response = await resend.emails.send({
       from: FROM_ADDRESS,
       to,
-      subject: 'Welcome to TechClear — Enrollment Confirmed',
+      subject: 'Welcome to Tech Clear — Enrollment Confirmed',
       html: `
         <!DOCTYPE html>
         <html>
@@ -68,7 +68,7 @@ export async function sendEnrollmentReceipt(
           </head>
           <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
             <h2 style="color: #1a1a2e;">Welcome aboard, ${firstName}!</h2>
-            <p>Your enrollment in the <strong>TechClear PM + AI Flagship Program</strong> is confirmed.</p>
+            <p>Your enrollment in the <strong>Tech Clear PM + AI Flagship Program</strong> is confirmed.</p>
             <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
               <tr style="background-color: #f4f4f4;">
                 <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Program</td>
@@ -90,8 +90,8 @@ export async function sendEnrollmentReceipt(
             <p>You'll receive onboarding instructions and next steps within the next 24–48 hours.</p>
             <p>If you have any questions, just reply to this email.</p>
             <br />
-            <p>Welcome to TechClear,</p>
-            <p><strong>The TechClear Team</strong></p>
+            <p>Welcome to Tech Clear,</p>
+            <p><strong>The Tech Clear Team</strong></p>
           </body>
         </html>
       `,
@@ -179,7 +179,7 @@ export async function sendWaitlistNotification(data: {
           </head>
           <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
             <h2 style="color: #1a1a2e;">New Contact Submission</h2>
-            <p>Someone just submitted the TechClear contact form.</p>
+            <p>Someone just submitted the Tech Clear contact form.</p>
             <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
               <tr style="background-color: #f4f4f4;">
                 <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Name</td>
@@ -222,7 +222,7 @@ export async function sendContactNotification(data: {
     const response = await resend.emails.send({
       from: FROM_ADDRESS,
       to: INTERNAL_NOTIFICATION_EMAIL,
-      subject: 'New TechClear Contact Form Submission',
+      subject: 'New Tech Clear Contact Form Submission',
       html: `
         <!DOCTYPE html>
         <html>
@@ -232,7 +232,7 @@ export async function sendContactNotification(data: {
           </head>
           <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
             <h2 style="color: #1a1a2e;">New Contact Form Submission</h2>
-            <p>Someone submitted the TechClear contact form. Details below:</p>
+            <p>Someone submitted the Tech Clear contact form. Details below:</p>
             <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
               <tr style="background-color: #f4f4f4;">
                 <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Name</td>

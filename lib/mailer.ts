@@ -51,7 +51,7 @@ export async function sendInternalNotification(data: {
         </head>
         <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
           <h2 style="color: #1a1a2e;">New Contact Submission</h2>
-          <p>Someone just submitted the TechClear contact form.</p>
+          <p>Someone just submitted the Tech Clear contact form.</p>
           <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
             <tr style="background-color: #f4f4f4;">
               <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Name</td>

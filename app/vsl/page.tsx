@@ -214,7 +214,7 @@ export default function VSLPage() {
         <nav className="vsl-nav">
             <a href="/vsl" className="vsl-brand">
               <span className="vsl-spark" />
-              TechClear
+              Tech Clear
             </a>
             <div className="vsl-nav-links">
               <a href="#vsl-about">About</a>
@@ -245,7 +245,7 @@ export default function VSLPage() {
             <span className="vsl-grad">Advance the tech future.</span>
           </h1>
           <p className="vsl-lede">
-            TechClear equips driven professionals like managers, engineers, and innovators with the skills,
+            Tech Clear equips driven professionals like managers, engineers, and innovators with the skills,
             certifications, and mentorship to create impact in a rapidly evolving tech landscape.
           </p>
           <div className="vsl-actions">
@@ -266,19 +266,19 @@ export default function VSLPage() {
                 src={`https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
                 allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; accelerometer; gyroscope"
                 allowFullScreen
-                title="TechClear PM + AI Flagship Program overview"
+                title="Tech Clear PM + AI Flagship Program overview"
               />
             ) : (
               <button
                 type="button"
                 className="vsl-poster"
                 onClick={() => setVideoPlaying(true)}
-                aria-label="Play the TechClear overview video"
+                aria-label="Play the Tech Clear overview video"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`}
-                  alt="TechClear PM + AI Flagship Program overview"
+                  alt="Tech Clear PM + AI Flagship Program overview"
                   loading="eager"
                 />
                 <span className="vsl-poster-play" aria-hidden="true" />
@@ -298,10 +298,10 @@ export default function VSLPage() {
             <div className="vsl-av">AR</div>
             <div className="vsl-eb">Meet your instructor</div>
             <h3>Abdullah Rafiq</h3>
-            <div className="vsl-role">Founder, TechClear</div>
+            <div className="vsl-role">Founder, Tech Clear</div>
             <p>
               Over the past three years, Abdullah has personally trained 250+ students and helped them break into the
-              tech industry. He built TechClear to take that same proven path — the certifications, the AI skills, and
+              tech industry. He built Tech Clear to take that same proven path — the certifications, the AI skills, and
               the hands-on mentorship — and put it within reach of the masses.
             </p>
             <a
@@ -324,7 +324,7 @@ export default function VSLPage() {
             <div className="vsl-label">Our Solution</div>
             <h2 className="vsl-h2">The tech industry is evolving at breakneck speed.</h2>
             <p className="vsl-intro">
-              TechClear is dedicated to closing the skill gap — equipping IT professionals with the skills to lead in
+              Tech Clear is dedicated to closing the skill gap — equipping IT professionals with the skills to lead in
               an AI-driven world, bridging technical expertise and modern project leadership.
             </p>
             <div className="vsl-prob-grid">
@@ -461,7 +461,7 @@ export default function VSLPage() {
           <div className="vsl-wrap">
             <div className="vsl-brand" style={{ justifyContent: "center", fontSize: 24, marginBottom: 16 }}>
               <span className="vsl-spark" />
-              TechClear
+              Tech Clear
             </div>
             <div className="vsl-fnav">
               <a href="#vsl-about">About Us</a>
@@ -470,7 +470,7 @@ export default function VSLPage() {
               <a href={CONSULT_URL} target="_blank" rel="noopener noreferrer">Book a Call</a>
               <a className="vsl-ig" href="https://www.instagram.com/techclear.co" target="_blank" rel="noopener noreferrer">@techclear.co</a>
             </div>
-            <p>© {new Date().getFullYear()} TechClear. Built for the world.</p>
+            <p>© {new Date().getFullYear()} Tech Clear. Built for the world.</p>
           </div>
         </footer>
       </div>

@@ -9,45 +9,49 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfa
 // external Google Fonts stylesheet request. Exposed as a CSS variable.
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
+const TITLE = "Tech Clear | Custom AI Agents and Automation for Small Businesses";
+const DESCRIPTION =
+  "Tech Clear builds custom AI agents and workflow automation for startups, small businesses, and local businesses in the DMV. Book a free discovery call to see where your time is going.";
+
 export const metadata: Metadata = {
-  title: "TechClear | PM + AI Flagship Program for IT Professionals",
-  description: "TechClear equips IT professionals with SAFe Scrum Master certification, AI integration skills, and 1-on-1 mentorship. Join our 8-week PM + AI Flagship Program and advance your tech career.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
-    "IT training program",
-    "SAFe Scrum Master certification",
-    "PM AI bootcamp",
-    "project management training",
-    "AI for IT professionals",
-    "agile certification",
-    "tech career advancement",
-    "IT workforce training",
-    "TechClear",
+    "custom AI agents",
+    "business automation",
+    "workflow automation",
+    "AI automation for small business",
+    "AI consulting for startups",
+    "local business automation",
+    "DMV AI agency",
+    "Washington DC AI automation",
+    "Tech Clear",
   ],
-  authors: [{ name: "TechClear" }],
-  creator: "TechClear",
-  metadataBase: new URL("https://techclear.io"),
+  authors: [{ name: "Tech Clear" }],
+  creator: "Tech Clear",
+  metadataBase: new URL("https://techclear.org"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    url: "https://techclear.io",
-    title: "TechClear | PM + AI Flagship Program for IT Professionals",
-    description: "TechClear equips IT professionals with SAFe Scrum Master certification, AI integration skills, and 1-on-1 mentorship. Join our 8-week PM + AI Flagship Program.",
-    siteName: "TechClear",
+    url: "https://techclear.org",
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: "Tech Clear",
     images: [
       {
         url: "/assets/branding/og-image.png",
         width: 1200,
         height: 630,
-        alt: "TechClear PM + AI Flagship Program",
+        alt: "Tech Clear: custom AI agents and automation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TechClear | PM + AI Flagship Program for IT Professionals",
-    description: "TechClear equips IT professionals with SAFe Scrum Master certification, AI integration skills, and 1-on-1 mentorship.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["/assets/branding/og-image.png"],
   },
   robots: {
@@ -87,17 +91,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "EducationalOrganization",
-              name: "TechClear",
-              url: "https://techclear.io",
-              logo: "https://techclear.io/assets/branding/1.png",
-              description: "TechClear equips IT professionals with SAFe Scrum Master certification, AI integration skills, and mentorship through an intensive 8-week PM + AI Flagship Program.",
-              offers: {
-                "@type": "Offer",
-                name: "PM + AI Flagship Program",
-                description: "An 8-week intensive program combining SAFe Scrum Master 6.0 certification with AI tools for IT leaders.",
-                category: "Professional Training",
-              },
+              "@type": "Organization",
+              name: "Tech Clear",
+              url: "https://techclear.org",
+              logo: "https://techclear.org/assets/branding/1.png",
+              email: "contact@techclear.org",
+              description: DESCRIPTION,
             }),
           }}
         />
