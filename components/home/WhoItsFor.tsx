@@ -4,14 +4,13 @@ import { motion, MotionConfig } from "framer-motion";
 import DiscoveryCallButton from "@/components/site/DiscoveryCallButton";
 import { SECTION_IDS } from "@/lib/site";
 
-const AUDIENCES = [
-  "Startups",
-  "Small businesses",
-  "Solo entrepreneurs",
-  "Local businesses in the DMV",
+const EXAMPLES = [
+  "Turning new leads into proposals faster",
+  "Sending newsletters and follow-ups without doing them by hand",
+  "Loading and organizing contacts in your CRM",
+  "Keeping documents and files organized in one place",
+  "Reminders and reporting that run on their own",
 ];
-
-const OUTCOMES = ["Give time back", "Cut costs", "Reduce human error"];
 
 export default function WhoItsFor() {
   return (
@@ -39,23 +38,12 @@ export default function WhoItsFor() {
               Built for businesses that are{" "}
               <span className="italic text-zinc-300">stretched thin</span>.
             </h2>
-            <p className="mb-10 max-w-2xl text-lg font-light leading-relaxed text-zinc-200 md:text-xl">
-              Any business losing hours each week to manual processes that could
-              be automated to give time back, cut costs and reduce human error.
+            <p className="mb-12 max-w-2xl text-lg font-light leading-relaxed text-zinc-200 md:text-xl">
+              Startups, small businesses, solo entrepreneurs and local
+              businesses across the DMV. If manual processes are costing you
+              hours every week, we can automate them to give you that time
+              back, cut costs and reduce human error.
             </p>
-            <ul
-              aria-label="What automation gives you"
-              className="mb-12 flex flex-wrap gap-3"
-            >
-              {OUTCOMES.map((item) => (
-                <li
-                  key={item}
-                  className="border border-white/20 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] text-white"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
             <DiscoveryCallButton />
           </motion.div>
 
@@ -66,21 +54,19 @@ export default function WhoItsFor() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="border-t border-white/10 pt-12 md:col-span-5 md:border-l md:border-t-0 md:pl-16 md:pt-0"
           >
-            <h3 className="mb-6 border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-[0.2em] text-zinc-200 md:text-base inline-block">
-              Built for
+            <h3 className="mb-6 inline-block border-b border-white/20 pb-2 text-sm font-bold uppercase tracking-[0.2em] text-zinc-200 md:text-base">
+              Example things we help with
             </h3>
             <ul className="flex flex-col gap-4">
-              {AUDIENCES.map((item, i) => (
+              {EXAMPLES.map((item) => (
                 <li
                   key={item}
-                  className="flex items-center gap-5 border border-white/10 bg-white/[0.02] p-5 md:p-6"
+                  className="flex items-start gap-4 border border-white/10 bg-white/[0.02] p-5"
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#211FFC] font-playfair text-lg italic text-white"
-                  >
-                    0{i + 1}
-                  </span>
+                    className="mt-[0.6em] block h-[3px] w-5 shrink-0 bg-[#211FFC]"
+                  />
                   <span className="text-lg font-light text-zinc-100 md:text-xl">
                     {item}
                   </span>

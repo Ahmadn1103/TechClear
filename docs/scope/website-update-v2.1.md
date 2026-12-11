@@ -99,3 +99,18 @@ Move existing Flagship Program content from the homepage with light edits. **No 
 - [ ] No pricing anywhere; "Tech Clear" is two words in all copy
 - [ ] Testimonial and results sections absent while empty
 - [ ] Works on mobile and desktop; canonical URLs point to techclear.org
+
+---
+
+## Addendum: Abdullah's Phase 1 content pack (email, Fri Dec 11, 1:22 PM)
+Source files in this folder: `Phase1_content_and_context_email_2026-12-11.pdf`, `Tech_Clear_B2B_Service_Guide.png`. **This addendum supersedes the draft copy above wherever they differ.**
+
+- **Copy:** final wording for What we build, Who it is for (plus optional example bullets), DC Chamber ("Proven with local business owners."), About ("Meet Abdullah Rafiq, founder of Tech Clear."), FAQ questions and answers. Implemented in `components/home/*`.
+- **Tone:** clear, warm, plain English; benefits first; no jargon, no prices, no statistics other than the three in the proof strip.
+- **Model engagement:** DC Chamber of Commerce Small Business Accelerator Program (SBAP): a four-lab AI program for 10 local business owners. Name used in text only (no logo, results or quotes until Phase 2).
+- **/bootcamp:** includes the VSL (moves off the homepage); four phases (PM Essentials and Agile Fundamentals; SAFe 6.0 Deep Dive; AI Integration and Applied Execution; SSM Exam Prep and Capstone); **no prices and no dates anywhere**; form intro "Interested? Tell us a little about you and we will follow up."
+- **Links:** Discovery call `https://calendly.com/abdullah-r52/free-ai-discovery-call` (new tab, direct). LinkedIn `https://www.linkedin.com/in/abdullahrafiq1`. Instagram `https://www.instagram.com/techclear.co`. Logo file: Google Drive link in the email (needs Abdullah's access; repo already has `public/assets/branding/1.png`).
+- **Look:** cobalt #211FFC, white and dark ink; white wordmark on cobalt; the service-guide image is the visual reference (cobalt panel, four light step cards, clear call to action).
+- **Discrepancy to confirm:** the service-guide image's QR/link says `calendly.com/abdullah-r52/new-meeting`, but the email says `free-ai-discovery-call`. The site uses the email's link.
+- **Phase 2** (kick-off check-in around Dec 21): testimonials, DC Chamber results, analytics, social sharing images.
+- HubSpot access will be sent separately by Abdullah (not in the email).

@@ -4,13 +4,7 @@ import { motion, MotionConfig } from "framer-motion";
 import DiscoveryCallButton from "@/components/site/DiscoveryCallButton";
 import { SECTION_IDS } from "@/lib/site";
 
-// Factual block only. Results and quotes are Phase 2 (hidden until supplied).
-const FACTS = [
-  { label: "Format", value: "Four-lab, hands-on AI program" },
-  { label: "Audience", value: "Business owners" },
-  { label: "Program", value: "DC Chamber of Commerce small business program" },
-];
-
+// Name in text only: no logo, results or quotes (Chamber gave permission to be named).
 export default function ChamberEngagement() {
   return (
     <MotionConfig reducedMotion="user">
@@ -34,33 +28,16 @@ export default function ChamberEngagement() {
               id="chamber-heading"
               className="mb-8 max-w-4xl font-playfair text-4xl leading-tight md:text-6xl"
             >
-              Hands-on AI for{" "}
-              <span className="italic text-zinc-300">
-                DC Chamber of Commerce
-              </span>{" "}
-              business owners.
+              Proven with{" "}
+              <span className="italic text-zinc-300">local business owners</span>.
             </h2>
             <p className="mb-12 max-w-3xl text-lg font-light leading-relaxed text-zinc-200 md:text-xl">
               Tech Clear delivered a four-lab, hands-on AI program for business
-              owners in the DC Chamber of Commerce&apos;s small business
-              program.
+              owners in the DC Chamber of Commerce&apos;s Small Business
+              Accelerator Program. Owners built AI tools for their own
+              businesses, step by step, with live support. The Chamber has given
+              permission to be named.
             </p>
-
-            <dl className="mb-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {FACTS.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="border border-white/15 bg-white/[0.02] px-5 py-5"
-                >
-                  <dt className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-300">
-                    {fact.label}
-                  </dt>
-                  <dd className="text-lg font-light text-white">
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
 
             <DiscoveryCallButton />
           </motion.div>

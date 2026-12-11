@@ -4,24 +4,24 @@ import { SECTION_IDS } from "@/lib/site";
 
 const FAQS = [
   {
-    q: "How much does it cost?",
-    a: "It depends on scope. We quote after the discovery call.",
+    q: "What does it cost?",
+    a: "It depends on the scope of work. We quote after the free discovery call.",
   },
   {
     q: "How long does it take?",
-    a: "It depends on scope. Your proposal includes a timeline.",
+    a: "It depends on scope. Your proposal includes a clear timeline.",
   },
   {
     q: "Do I need technical skills?",
-    a: "No.",
+    a: "No. We build it with you and train your team.",
   },
   {
-    q: "What should I bring?",
+    q: "What do I need to bring?",
     a: "Your time and an honest picture of where your week goes.",
   },
   {
     q: "What happens after the free call?",
-    a: "We send a scoped proposal if there is a fit.",
+    a: "If there is a fit, we send you a scoped proposal.",
   },
 ];
 

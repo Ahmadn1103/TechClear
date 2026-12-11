@@ -4,7 +4,7 @@ export const SITE_NAME = "Tech Clear"; // always two words in copy
 export const SITE_URL = "https://techclear.org";
 export const CONTACT_EMAIL = "contact@techclear.org";
 export const INSTAGRAM_URL = "https://www.instagram.com/techclear.co";
-export const LINKEDIN_URL = "https://www.linkedin.com/company/techclear"; // TODO(Abdullah): confirm exact LinkedIn URL
+export const LINKEDIN_URL = "https://www.linkedin.com/in/abdullahrafiq1";
 
 // Every discovery-call button opens this directly, in a new tab, no redirect.
 export const DISCOVERY_CALL_URL = "https://calendly.com/abdullah-r52/free-ai-discovery-call";

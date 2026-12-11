@@ -7,10 +7,11 @@ import SiteFooter from "@/components/site/SiteFooter";
 import BootcampInterestForm from "@/components/forms/BootcampInterestForm";
 import DataStream from "@/components/bootcamp/DataStream";
 import Reveal from "@/components/bootcamp/Reveal";
+import Vsl from "@/components/bootcamp/Vsl";
 
 const TITLE = "PM + AI Flagship Program | 8-Week SAFe Scrum Master 6.0 Bootcamp | Tech Clear";
 const DESCRIPTION =
-  "An intensive 8-week, fully virtual program combining SAFe Scrum Master 6.0 certification with hands-on AI integration. Launching soon. Register your interest with Tech Clear.";
+  "An intensive 8-week, fully virtual program that combines SAFe Scrum Master 6.0 (SSM) certification with hands-on AI integration. Tell Tech Clear you are interested and we will follow up.";
 const CANONICAL = "https://techclear.org/bootcamp";
 
 export const metadata: Metadata = {
@@ -45,17 +46,24 @@ const PROGRAM_CARDS = [
   },
 ];
 
+const PHASES = [
+  "PM Essentials and Agile Fundamentals",
+  "SAFe 6.0 Deep Dive",
+  "AI Integration and Applied Execution",
+  "SSM Exam Prep and Capstone",
+];
+
 const MORE_WAYS = [
   {
     title: "Certifications",
     desc: "SAFe Scrum Master 6.0 and industry-recognized credentials.",
   },
   {
-    title: "Workshops & Events",
+    title: "Workshops and Events",
     desc: "Immersive learning experiences designed for immediate application.",
   },
   {
-    title: "1-on-1 Coaching",
+    title: "One-on-One Coaching",
     desc: "Personalized guidance from seasoned enterprise IT leaders.",
   },
 ];
@@ -95,22 +103,21 @@ export default function BootcampPage() {
               </p>
 
               <h1 className="font-playfair mb-8 text-5xl leading-[1.05] text-balance md:text-7xl">
-                PM + AI <span className="italic">Flagship Program</span>
+                PM + AI <span className="italic">Flagship Program.</span>
               </h1>
 
               <p className="mb-10 max-w-2xl text-xl font-light leading-relaxed text-zinc-200 md:text-2xl">
-                An intensive 8-week program combining SAFe Scrum Master 6.0 certification with
-                hands-on AI integration, built for IT professionals ready to step into leadership.
+                An intensive 8-week program that combines SAFe Scrum Master 6.0 (SSM) certification
+                with hands-on AI integration.
               </p>
 
               <ul
                 aria-label="Program status"
-                className="mb-12 grid grid-cols-1 gap-3 sm:grid-cols-3"
+                className="mb-12 grid grid-cols-1 gap-3 sm:grid-cols-2"
               >
                 {[
-                  { label: "Status", value: "Launching soon" },
                   { label: "Delivery", value: "Fully virtual" },
-                  { label: "Start date", value: "To be announced" },
+                  { label: "Certification", value: "SAFe SSM 6.0" },
                 ].map((item) => (
                   <li key={item.label} className="border border-white/20 px-5 py-4">
                     <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-400">
@@ -145,6 +152,32 @@ export default function BootcampPage() {
                   className="absolute inset-0 bg-gradient-to-t from-[#211FFC]/30 via-transparent to-transparent"
                 />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Video overview */}
+        <section
+          aria-labelledby="vsl-heading"
+          className="border-b border-white/10 px-6 py-16 md:px-16 md:py-24"
+        >
+          <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-20">
+            <Reveal className="md:col-span-6 md:col-start-2">
+              <p className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-[#c4c3ff]">
+                Program overview
+              </p>
+              <h2
+                id="vsl-heading"
+                className="font-playfair mb-6 text-3xl leading-tight text-balance md:text-5xl"
+              >
+                Watch the <span className="italic">overview</span>
+              </h2>
+              <p className="max-w-xl text-lg font-light leading-relaxed text-zinc-200">
+                A short video introduction to the PM + AI Flagship Program from Tech Clear.
+              </p>
+            </Reveal>
+            <div className="md:col-span-4">
+              <Vsl />
             </div>
           </div>
         </section>
@@ -190,6 +223,43 @@ export default function BootcampPage() {
           </div>
         </section>
 
+        {/* Four phases */}
+        <section
+          aria-labelledby="phases-heading"
+          className="border-b border-white/10 px-6 py-20 md:px-16 md:py-32"
+        >
+          <div className="mx-auto max-w-[1400px]">
+            <Reveal className="mb-12 md:mb-16">
+              <p className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-[#c4c3ff]">
+                The path
+              </p>
+              <h2
+                id="phases-heading"
+                className="font-playfair max-w-3xl text-3xl leading-tight text-balance md:text-5xl"
+              >
+                Four <span className="italic">phases</span>
+              </h2>
+            </Reveal>
+
+            <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {PHASES.map((title, i) => (
+                <li key={title} className="flex">
+                  <Reveal delay={i * 0.08} className="flex w-full">
+                    <div className="w-full border border-white/15 bg-gradient-to-b from-white/5 to-transparent p-8 md:p-10">
+                      <p className="font-playfair mb-6 text-5xl italic leading-none text-[#c4c3ff]">
+                        <span className="sr-only">Phase </span>
+                        {String(i + 1).padStart(2, "0")}
+                      </p>
+                      <div aria-hidden="true" className="mb-6 h-1 w-10 bg-[#211FFC]" />
+                      <h3 className="text-lg font-light leading-snug text-white">{title}</h3>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* More ways to learn */}
         <section
           aria-labelledby="more-ways-heading"
@@ -204,7 +274,7 @@ export default function BootcampPage() {
                 id="more-ways-heading"
                 className="font-playfair max-w-3xl text-3xl leading-tight text-balance md:text-5xl"
               >
-                More ways to <span className="italic">learn</span>
+                More ways to learn with <span className="italic">Tech Clear</span>
               </h2>
             </Reveal>
 
@@ -239,19 +309,12 @@ export default function BootcampPage() {
           />
           <div className="relative z-10 mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-20">
             <Reveal className="md:col-span-5">
-              <p className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-[#c4c3ff]">
-                Be first in line
-              </p>
               <h2
                 id="interest-heading"
-                className="font-playfair mb-6 text-3xl leading-tight text-balance md:text-5xl"
+                className="font-playfair mb-10 text-3xl leading-tight text-balance md:text-5xl"
               >
-                Register your <span className="italic">interest</span>
+                Interested? Tell us a little about you and we will follow up.
               </h2>
-              <p className="mb-10 text-lg font-light leading-relaxed text-zinc-200">
-                The PM + AI Flagship Program is launching soon, fully virtual, with the start date
-                to be announced. Tell us a little about yourself and we will be in touch.
-              </p>
               <Link
                 href="/"
                 className={`inline-flex items-center gap-2 text-sm font-medium text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline ${focusRing}`}

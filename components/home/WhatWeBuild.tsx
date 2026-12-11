@@ -7,15 +7,15 @@ import { SECTION_IDS } from "@/lib/site";
 const CARDS = [
   {
     title: "Marketing agents",
-    body: "Content, newsletters and outreach that run on your voice and your schedule.",
+    body: "Newsletters, social content and outreach that sound like you and run on your schedule.",
   },
   {
     title: "Proposal and quote agents",
-    body: "Turn a lead into a clear proposal in minutes instead of hours.",
+    body: "Turn a new lead into a clear proposal in minutes instead of hours.",
   },
   {
     title: "Automated workflows",
-    body: "Follow-ups, reporting and admin tasks that run without you.",
+    body: "Follow-ups, reminders, reporting and admin tasks that run without you.",
   },
   {
     title: "Team training",
