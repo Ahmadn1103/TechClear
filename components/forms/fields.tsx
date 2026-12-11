@@ -3,8 +3,9 @@
 // Shared building blocks for the HubSpot lead-capture forms (dark theme,
 // square corners, WCAG AA contrast, 44px+ touch targets).
 
-import type { ReactNode } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
+import { motion, MotionConfig } from "framer-motion";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
@@ -305,3 +306,103 @@ export async function postLeadForm(endpoint: string, payload: Record<string, unk
 }
 
 export const SUCCESS_MESSAGE = "Thanks, we will be in touch soon.";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Shown in place of the form after a successful submission. Fills the panel
+// and centres its content (the form panel can be stretched by the column next
+// to it), draws a check mark, confirms where the confirmation email went, and
+// offers a next step. Focus moves to the heading so keyboard and screen-reader
+// users land on the result.
+export function SuccessPanel({
+  firstName,
+  email,
+  children,
+  onReset,
+}: {
+  firstName: string;
+  email: string;
+  children?: ReactNode;
+  onReset?: () => void;
+}) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  const name = firstName.trim();
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        role="status"
+        aria-live="polite"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className="flex h-full min-h-[24rem] flex-col items-center justify-center px-2 py-10 text-center"
+      >
+        <motion.span
+          aria-hidden="true"
+          initial={{ scale: 0.6, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.05 }}
+          className="relative grid h-20 w-20 place-items-center rounded-full bg-[#211FFC] shadow-[0_0_0_10px_rgba(33,31,252,0.15),0_0_0_22px_rgba(33,31,252,0.07)]"
+        >
+          <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none">
+            <motion.path
+              d="M5 12.5l4.5 4.5L19 7.5"
+              stroke="white"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+            />
+          </svg>
+        </motion.span>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25, ease: EASE }}
+          className="mt-9 max-w-md"
+        >
+          <h3
+            ref={headingRef}
+            tabIndex={-1}
+            className="font-playfair text-3xl leading-tight text-white outline-none md:text-4xl"
+          >
+            Thanks{name ? `, ${name}` : ""}. <span className="italic">We got it.</span>
+          </h3>
+          <p className="mt-4 text-base font-light leading-relaxed text-zinc-300 md:text-lg">
+            We sent a confirmation to <span className="font-normal text-white break-all">{email}</span>. We will be in
+            touch soon.
+          </p>
+        </motion.div>
+
+        {(children || onReset) && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4, ease: EASE }}
+            className="mt-9 flex flex-col items-center gap-5"
+          >
+            {children}
+            {onReset && (
+              <button
+                type="button"
+                onClick={onReset}
+                className="inline-flex items-center gap-2 text-sm font-medium text-zinc-400 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Send another response
+              </button>
+            )}
+          </motion.div>
+        )}
+      </motion.div>
+    </MotionConfig>
+  );
+}

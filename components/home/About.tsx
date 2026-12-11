@@ -5,12 +5,12 @@ import { motion, MotionConfig } from "framer-motion";
 import DiscoveryCallButton from "@/components/site/DiscoveryCallButton";
 import { SECTION_IDS } from "@/lib/site";
 
-// Photo: set to "/assets/team/abdullah-rafiq.jpg" once the headshot is
-// delivered (one-line change). While null, a monogram placeholder renders.
+// Photo: 1200x1500 crop of Abdullah's headshot. Set to null to fall back to
+// the monogram placeholder.
 const FOUNDER = {
   name: "Abdullah Rafiq",
   initials: "AR",
-  photoSrc: null as string | null,
+  photoSrc: "/assets/team/abdullah-rafiq.jpg" as string | null,
   photoAlt: "Portrait of Abdullah Rafiq, founder of Tech Clear",
   bio: "Abdullah builds AI solutions for business owners at Tech Clear. He brings 10+ years as an Agile coach and Scrum Master, and holds SAFe 6.0 Scrum Master and PMP certifications.",
 };
@@ -23,7 +23,7 @@ export default function About() {
         aria-labelledby="about-heading"
         className="relative scroll-mt-24 border-b border-white/10 bg-[#050505] px-6 py-16 text-white md:px-16 md:py-32"
       >
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-24">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-x-10 lg:gap-x-16 xl:gap-x-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -38,7 +38,7 @@ export default function About() {
                   alt={FOUNDER.photoAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 40vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               ) : (
                 <div

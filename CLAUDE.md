@@ -9,7 +9,7 @@ Tech Clear (always two words in copy) is a Next.js 16 (App Router) site. As of P
 **Internal contact email:** `contact@techclear.org`
 **Stack:** Next.js 16.2.6 · React 19 · TypeScript 5 · Tailwind CSS 4 · Framer Motion · HubSpot · Resend
 
-Site-wide constants (site name/URL, contact email, social links, discovery-call URL, `NAV_LINKS`, homepage `SECTION_IDS`) live in `lib/site.ts`. Every discovery-call button uses `components/site/DiscoveryCallButton.tsx` (opens the Calendly/Zoom event directly in a new tab; the hero has its own white-on-cobalt variant pointing at the same URL). Shared chrome: `components/site/SiteHeader.tsx`, `SiteFooter.tsx`. `LegacyAnchorRedirect.tsx` sends old `/#bootcamp`, `/#waitlist`, `/#enroll` hashes to `/bootcamp` (mounted on `/`).
+Site-wide constants (site name/URL, contact email, social links, discovery-call URL, `NAV_LINKS`, homepage `SECTION_IDS`) live in `lib/site.ts`. Every discovery-call button uses `components/site/DiscoveryCallButton.tsx` (opens the Calendly/Zoom event directly in a new tab; the hero and header use its `light` variant). Shared chrome: `components/site/SiteHeader.tsx`, `SiteFooter.tsx`. `LegacyAnchorRedirect.tsx` sends old `/#bootcamp`, `/#waitlist`, `/#enroll` hashes to `/bootcamp` (mounted on `/`).
 
 ---
 
@@ -19,11 +19,11 @@ Site-wide constants (site name/URL, contact email, social links, discovery-call 
 |------|-------|
 | Branch / PR | `phase-1-b2b-homepage`, PR #17 into `main` (not merged; deploys to production on merge) |
 | Homepage + `/bootcamp` | Built and checked in a browser (desktop + mobile) |
-| HubSpot forms | Code done; **blocked on HubSpot access**: create the two forms and set the 3 env vars below |
+| HubSpot forms | B2B form live (portal `246214375`, B2B form GUID set in `.env.local`; mirror in Vercel). Bootcamp form GUID not created yet: those submissions go to HubSpot CRM directly |
 | Headshot | Placeholder "AR" until Abdullah sends it (`photoSrc` in `components/home/About.tsx`) |
 | Phase 2 (around Dec 21) | Testimonials, DC Chamber results, analytics, social sharing image (`og-image.png`), sitemap, Lighthouse |
 
-Open items to confirm with Abdullah: Calendly link (service-guide image shows `/new-meeting`, email says `/free-ai-discovery-call`; site uses the email's), whether the bootcamp phone field is required (currently required), the headings/FAQ wording written where his copy gave only topics, and which project is production for techclear.org.
+Discovery-call link: `https://calendly.com/contact-techclear/30min` (set Dec 11, replaces the `abdullah-r52` links). Open items to confirm with Abdullah: whether the bootcamp phone field is required (currently required), the headings/FAQ wording written where his copy gave only topics, and which project is production for techclear.org.
 
 ---
 
@@ -43,6 +43,8 @@ Hero (cobalt) → ProofStrip → WhatWeBuild (`#services`) → HowItWorks (`#how
 ---
 
 ## HubSpot Forms (Phase 1 lead capture)
+
+Each submission runs two steps in parallel (`handleFormRequest` in `lib/hubspot-forms.ts`, steps in `lib/lead-fallback.ts`): **HubSpot** (every time: contact upsert with every answer + a note with the full submission via `HUBSPOT_ACCESS_TOKEN`; then the Forms API when the form GUID is set). The custom contact properties `lead_source`, `business_size`, `what_to_automate`, `how_did_you_hear`, `bootcamp_goal` must exist in HubSpot; until they do, only standard fields are set and the note carries every answer. The private app token lacks `crm.schemas.contacts.write`, so they must be created in the HubSpot UI or the scope added and **Resend**, two emails: the full submission to `contact@techclear.org` (reply-to the lead) and a thank-you confirmation to the lead (reply-to `contact@techclear.org`; B2B version includes the discovery-call button). The confirmation is best effort and does not decide success. The visitor sees success if either step worked.
 
 Both forms submit server-side to `https://api.hsforms.com/submissions/v3/integration/submit/{portalId}/{formGuid}` so each submission creates/updates a contact and can trigger Abdullah's workflows.
 
@@ -110,7 +112,9 @@ public/assets/
 - **Contrast:** cobalt on black is only ~2.7:1, so use cobalt for fills, borders and accents only, never text on dark; white on cobalt is ~7.9:1.
 - **Fonts:** Playfair Display (italic headings), Inter (body, bold sans in hero/stat figures)
 - **Layout:** dark sections (`#000`, `#050505`) alternating with cobalt/white sections (hero, proof strip, how it works)
-- **Buttons:** primary = cobalt fill with white text (`DiscoveryCallButton`); on cobalt backgrounds use white fill with cobalt text
+- **Buttons:** `DiscoveryCallButton` variants: `primary` = cobalt fill, white text; `light` = white fill, cobalt text (cobalt sections and the header)
+- **Header:** dark-ink glass bar (`#0B1030`) at all times so it stands apart from the cobalt hero; uses `public/assets/branding/logo-white.png` (transparent white wordmark cut from `1.png`); sliding pill marks the hovered/current section; scroll-progress line along its bottom edge
+- **Hero motion:** ambient CSS animations (`.hero-*` in `globals.css`: drifting light, grid beams, orbit ring, ticker, grain), cursor spotlight + card tilt, word-by-word headline reveal, and `HeroAgentRun` (decorative looping agent-run card, no figures). All stop under reduced motion
 - **Corners:** square (`rounded-none`) by default; the four How-it-works step cards are rounded to match the service guide
 - **Cursor:** custom ring + dot on desktop; disabled on `/bootcamp` (native cursor over the form) via `usePathname()` in `components/CustomCursor.tsx`; `.no-custom-cursor` in `globals.css` opts a page out of `cursor: none`
 - **Animation:** Framer Motion reveals wrapped in `MotionConfig reducedMotion="user"`; `html { scroll-padding-top: 6rem }` clears the fixed header on anchor jumps

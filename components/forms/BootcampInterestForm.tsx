@@ -6,7 +6,7 @@ import {
   FormStatus,
   Honeypot,
   SubmitButton,
-  SUCCESS_MESSAGE,
+  SuccessPanel,
   TextAreaField,
   TextField,
   postLeadForm,
@@ -80,8 +80,24 @@ export default function BootcampInterestForm() {
   }
 
   return (
-    <div className="text-white">
-      <FormStatus success={done ? SUCCESS_MESSAGE : undefined} error={!done ? formError : undefined} />
+    <div className="h-full text-white">
+      {done && (
+        <SuccessPanel
+          firstName={firstName}
+          email={email.trim()}
+          onReset={() => {
+            setFirstName("");
+            setLastName("");
+            setEmail("");
+            setPhone("");
+            setGoal("");
+            setErrors({});
+            setFormError("");
+            setDone(false);
+          }}
+        />
+      )}
+      {!done && <FormStatus error={formError} />}
       {!done && (
         <form
           ref={formRef}

@@ -7,11 +7,12 @@ import {
   Honeypot,
   SelectField,
   SubmitButton,
-  SUCCESS_MESSAGE,
+  SuccessPanel,
   TextAreaField,
   TextField,
   postLeadForm,
 } from "./fields";
+import DiscoveryCallButton from "@/components/site/DiscoveryCallButton";
 
 const BUSINESS_SIZES = ["1 to 5", "6 to 20", "21 to 100", "100+"] as const;
 
@@ -46,6 +47,21 @@ export default function B2BInquiryForm() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [formError, setFormError] = useState("");
+
+  function resetForm() {
+    setFirstName("");
+    setLastName("");
+    setEmail("");
+    setPhone("");
+    setBusinessName("");
+    setBusinessSize("");
+    setWhatToAutomate("");
+    setHearChoice("");
+    setHearOther("");
+    setErrors({});
+    setFormError("");
+    setDone(false);
+  }
 
   function focusFirstInvalid() {
     requestAnimationFrame(() => {
@@ -104,8 +120,14 @@ export default function B2BInquiryForm() {
   }
 
   return (
-    <div className="text-white">
-      <FormStatus success={done ? SUCCESS_MESSAGE : undefined} error={!done ? formError : undefined} />
+    <div className="h-full text-white">
+      {done && (
+        <SuccessPanel firstName={firstName} email={email.trim()} onReset={resetForm}>
+          <p className="text-sm text-zinc-400">Want to talk sooner?</p>
+          <DiscoveryCallButton />
+        </SuccessPanel>
+      )}
+      {!done && <FormStatus error={formError} />}
       {!done && (
         <form
           ref={formRef}

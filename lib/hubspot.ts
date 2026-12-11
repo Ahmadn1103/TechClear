@@ -12,6 +12,9 @@ export async function createOrUpdateContact(data: {
   firstName?: string
   lastName?: string
   phone?: string
+  company?: string
+  // Any other contact properties (e.g. custom website-form fields).
+  extra?: Record<string, string>
   lifecyclestage?: LifecycleStage
   leadStatus?: LeadStatus
 }): Promise<{ id: string }> {
@@ -21,6 +24,8 @@ export async function createOrUpdateContact(data: {
     if (data.firstName)      properties.firstname      = data.firstName
     if (data.lastName)       properties.lastname       = data.lastName
     if (data.phone)          properties.phone          = data.phone
+    if (data.company)        properties.company        = data.company
+    for (const [k, v] of Object.entries(data.extra ?? {})) if (v) properties[k] = v
     if (data.lifecyclestage) properties.lifecyclestage = data.lifecyclestage
     if (data.leadStatus)     properties.hs_lead_status = data.leadStatus
 

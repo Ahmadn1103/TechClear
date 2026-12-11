@@ -26,10 +26,14 @@ export default function CustomCursor() {
   useEffect(() => {
     if (!mounted || isTouch) return
 
+    let shown = false
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX)
       cursorY.set(e.clientY)
-      setIsVisible(true)
+      if (!shown) {
+        shown = true
+        setIsVisible(true)
+      }
     }
 
     const handleMouseOver = (e: MouseEvent) => {
@@ -42,14 +46,20 @@ export default function CustomCursor() {
       )
     }
 
-    const handleMouseLeave = () => setIsVisible(false)
+    const handleMouseLeave = () => {
+      shown = false
+      setIsVisible(false)
+    }
     const handleMouseEnter = () => setIsVisible(true)
     const handlePageShow = (e: PageTransitionEvent) => {
-      if (e.persisted) setIsVisible(false)
+      if (e.persisted) {
+        shown = false
+        setIsVisible(false)
+      }
     }
 
-    window.addEventListener('mousemove', moveCursor)
-    window.addEventListener('mouseover', handleMouseOver)
+    window.addEventListener('mousemove', moveCursor, { passive: true })
+    window.addEventListener('mouseover', handleMouseOver, { passive: true })
     window.addEventListener('pageshow', handlePageShow)
     document.documentElement.addEventListener('mouseleave', handleMouseLeave)
     document.documentElement.addEventListener('mouseenter', handleMouseEnter)
@@ -69,7 +79,7 @@ export default function CustomCursor() {
     <>
       {/* Ambient glow / flashlight */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9000] hidden md:block mix-blend-screen"
+        className="fixed top-0 left-0 pointer-events-none z-[9000] hidden md:block will-change-transform"
         style={{
           x: ringX,
           y: ringY,
@@ -78,7 +88,7 @@ export default function CustomCursor() {
           width: 600,
           height: 600,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 60%)',
+          background: 'radial-gradient(circle, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 60%)',
         }}
         animate={{ scale: isHovered ? 1.4 : 1 }}
         transition={{ type: 'spring', stiffness: 200, damping: 30 }}
@@ -86,7 +96,7 @@ export default function CustomCursor() {
 
       {/* Trailing ring */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9998] hidden md:block rounded-full"
+        className="fixed top-0 left-0 pointer-events-none z-[9998] hidden md:block rounded-full will-change-transform"
         style={{
           x: ringX,
           y: ringY,
@@ -107,7 +117,7 @@ export default function CustomCursor() {
 
       {/* Center dot */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block rounded-full"
+        className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:block rounded-full will-change-transform"
         style={{
           x: cursorX,
           y: cursorY,

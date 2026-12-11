@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Hanken_Grotesk } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
-// Self-hosted (via next/font) so the /vsl page doesn't block first paint on an
-// external Google Fonts stylesheet request. Exposed as a CSS variable.
-const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Playfair is only used for section headings below the fold, so it is not
+// preloaded: it no longer competes with the hero for bandwidth on slow links.
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  display: "swap",
+  preload: false,
+});
+// Hanken Grotesk is loaded by app/vsl/layout.tsx, the only page that uses it.
 
 const TITLE = "Tech Clear | Custom AI Agents and Automation for Small Businesses";
 const DESCRIPTION =
@@ -101,7 +106,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} ${hanken.variable} font-sans bg-black text-[#f4f4f5] antialiased cursor-none`}>
+      <body className={`${inter.variable} ${playfair.variable} font-sans bg-black text-[#f4f4f5] antialiased cursor-none`}>
         <CustomCursor />
         {children}
       </body>

@@ -48,7 +48,7 @@ export default function FAQ() {
           __html: JSON.stringify(FAQ_JSON_LD).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-24">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-x-10 lg:gap-x-16 xl:gap-x-24">
         <div className="md:col-span-5">
           <span className="mb-8 inline-block border border-white/30 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-zinc-200 md:text-base">
             FAQ

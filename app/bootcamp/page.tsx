@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, ArrowLeft } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import BackLink from "@/components/site/BackLink";
 import BootcampInterestForm from "@/components/forms/BootcampInterestForm";
 import DataStream from "@/components/bootcamp/DataStream";
 import Reveal from "@/components/bootcamp/Reveal";
@@ -85,18 +85,12 @@ export default function BootcampPage() {
           <DataStream />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-40 z-0 h-[480px] w-[480px] rounded-full bg-[#211FFC]/25 blur-3xl"
+            className="pointer-events-none absolute -right-40 -top-40 z-0 h-[640px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgba(33,31,252,0.32),rgba(33,31,252,0))]"
           />
 
-          <div className="relative z-10 mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-20">
+          <div className="relative z-10 mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-x-10 lg:gap-x-14 xl:gap-x-20">
             <div className="md:col-span-7">
-              <Link
-                href="/"
-                className={`mb-10 inline-flex items-center gap-2 text-sm font-medium text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline ${focusRing}`}
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to home
-              </Link>
+              <BackLink className="mb-10" />
 
               <p className="mb-8 inline-block border border-[#9d9cff]/60 px-5 py-2 text-sm font-bold uppercase tracking-[0.2em] text-[#c4c3ff] md:text-base">
                 Flagship Program
@@ -161,7 +155,7 @@ export default function BootcampPage() {
           aria-labelledby="vsl-heading"
           className="border-b border-white/10 px-6 py-16 md:px-16 md:py-24"
         >
-          <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-20">
+          <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-x-10 lg:gap-x-14 xl:gap-x-20">
             <Reveal className="md:col-span-6 md:col-start-2">
               <p className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-[#c4c3ff]">
                 Program overview
@@ -305,9 +299,9 @@ export default function BootcampPage() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-40 -left-40 z-0 h-[420px] w-[420px] rounded-full bg-[#211FFC]/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-40 -left-40 z-0 h-[560px] w-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(33,31,252,0.26),rgba(33,31,252,0))]"
           />
-          <div className="relative z-10 mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-20">
+          <div className="relative z-10 mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-x-10 lg:gap-x-14 xl:gap-x-20">
             <Reveal className="md:col-span-5">
               <h2
                 id="interest-heading"
@@ -315,13 +309,7 @@ export default function BootcampPage() {
               >
                 Interested? Tell us a little about you and we will follow up.
               </h2>
-              <Link
-                href="/"
-                className={`inline-flex items-center gap-2 text-sm font-medium text-zinc-300 underline-offset-4 transition-colors hover:text-white hover:underline ${focusRing}`}
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to home
-              </Link>
+              <BackLink />
             </Reveal>
 
             <div className="md:col-span-7">

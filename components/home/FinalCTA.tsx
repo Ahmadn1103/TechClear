@@ -33,7 +33,7 @@ export default function FinalCTA() {
           </p>
         </div>
 
-        <div className="border border-white/15 bg-[#050505] p-6 md:p-10">
+        <div className="flex flex-col border border-white/15 bg-[#050505] p-6 md:p-10 [&>*]:flex-1">
           <B2BInquiryForm />
         </div>
       </div>

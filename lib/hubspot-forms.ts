@@ -308,7 +308,15 @@ function json(body: Record<string, unknown>, status: number): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-export async function handleFormRequest(req: Request, kind: FormKind): Promise<Response> {
+// Steps that need SDKs (HubSpot CRM client, Resend) are passed in by the route
+// handlers, which keeps this file free of framework imports.
+export type LeadDeps = {
+  saveToCrm?: (kind: FormKind, data: B2BData | BootcampData) => Promise<boolean>;
+  notifyTeam?: (kind: FormKind, data: B2BData | BootcampData) => Promise<boolean>;
+  confirmToLead?: (kind: FormKind, data: B2BData | BootcampData) => Promise<boolean>;
+};
+
+export async function handleFormRequest(req: Request, kind: FormKind, deps: LeadDeps = {}): Promise<Response> {
   const { guidEnv, label } = FORM_CONFIG[kind];
   const tag = `[forms/${kind}]`;
 
@@ -350,51 +358,88 @@ export async function handleFormRequest(req: Request, kind: FormKind): Promise<R
     return json({ ok: false, error: "Too many submissions. Please wait a few minutes and try again." }, 429);
   }
 
+  const data = validation.data;
   const portalId = process.env.HUBSPOT_PORTAL_ID?.trim();
   const formGuid = process.env[guidEnv]?.trim();
-  if (!portalId || !formGuid) {
-    const missing = [!portalId && "HUBSPOT_PORTAL_ID", !formGuid && guidEnv].filter(Boolean).join(", ");
-    console.error(
-      `${tag} Cannot submit ${label} form to HubSpot: missing environment variable(s): ${missing}. ` +
-        `Set them in .env.local / the hosting dashboard and restart. Submission was NOT stored.`,
-    );
-    return json(
-      {
-        ok: false,
-        error:
-          "This form is temporarily unavailable. Please email contact@techclear.org and we will get back to you.",
-      },
-      503,
-    );
+
+  // 1) HubSpot, two parts:
+  //    a) CRM (access token), every time: writes every answer onto the contact
+  //       and adds a note with the full submission, whatever fields the HubSpot
+  //       form happens to have.
+  //    b) Forms API (when the form GUID is set): records the form submission,
+  //       triggers HubSpot workflows/notifications and page attribution.
+  const submitForm = async (): Promise<boolean> => {
+    if (!portalId || !formGuid) return false;
+    const fields =
+      kind === "b2b" ? b2bToHubSpotFields(data as B2BData) : bootcampToHubSpotFields(data as BootcampData);
+    const result = await submitHubSpotForm({
+      portalId,
+      formGuid,
+      fields,
+      pageUri: cleanContext(raw.pageUri, MAX.pageUri) ?? cleanContext(req.headers.get("referer"), MAX.pageUri),
+      pageName: cleanContext(raw.pageName, MAX.pageName),
+      hutk: readHutk(req),
+    });
+    if (!result.ok) {
+      console.error(
+        `${tag} HubSpot Forms rejected the ${label} submission (HTTP ${result.status || "network error"}): ` +
+          `${result.detail}. Check the form GUID and the fields on the HubSpot form.`,
+      );
+    }
+    return result.ok;
+  };
+  const saveToHubSpot = async (): Promise<boolean> => {
+    // CRM first, then the form, so both land on the same contact (no race
+    // that could create a duplicate before HubSpot dedupes by email).
+    const crm = deps.saveToCrm ? await deps.saveToCrm(kind, data).catch(() => false) : false;
+    const form = await submitForm().catch((err) => {
+      console.error(`${tag} HubSpot Forms step failed:`, err);
+      return false;
+    });
+    if (!portalId || !formGuid) {
+      console.warn(`${tag} HubSpot form GUID not set for ${label}: saved via CRM only (${crm}).`);
+    }
+    return form || crm;
+  };
+
+  // 2) Resend: email the team the full submission, in parallel with HubSpot.
+  const emailTeam = async (): Promise<boolean> => (deps.notifyTeam ? deps.notifyTeam(kind, data) : false);
+
+  // 3) Resend: thank-you email to the person who submitted. Best effort: it
+  //    does not decide success, because the lead is already captured.
+  const confirmLead = async (): Promise<boolean> => (deps.confirmToLead ? deps.confirmToLead(kind, data) : false);
+
+  const [hubspot, email, confirmed] = await Promise.all([
+    saveToHubSpot().catch((err) => {
+      console.error(`${tag} HubSpot step failed:`, err);
+      return false;
+    }),
+    emailTeam().catch((err) => {
+      console.error(`${tag} Resend step failed:`, err);
+      return false;
+    }),
+    confirmLead().catch((err) => {
+      console.error(`${tag} Confirmation email failed:`, err);
+      return false;
+    }),
+  ]);
+
+  if (!confirmed) console.warn(`${tag} Confirmation email to the lead was not sent.`);
+
+  // The lead is safe if either step worked; only fail when both did.
+  if (hubspot || email) {
+    if (!hubspot || !email) {
+      console.warn(`${tag} ${label} captured with a partial failure (HubSpot: ${hubspot}, email: ${email}).`);
+    }
+    return json({ ok: true }, 200);
   }
 
-  const fields =
-    kind === "b2b"
-      ? b2bToHubSpotFields(validation.data as B2BData)
-      : bootcampToHubSpotFields(validation.data as BootcampData);
-
-  const result = await submitHubSpotForm({
-    portalId,
-    formGuid,
-    fields,
-    pageUri: cleanContext(raw.pageUri, MAX.pageUri) ?? cleanContext(req.headers.get("referer"), MAX.pageUri),
-    pageName: cleanContext(raw.pageName, MAX.pageName),
-    hutk: readHutk(req),
-  });
-
-  if (!result.ok) {
-    console.error(
-      `${tag} HubSpot rejected the ${label} submission (HTTP ${result.status || "network error"}): ${result.detail}. ` +
-        `Check that the form GUID is correct and that every submitted field exists on the HubSpot form.`,
-    );
-    return json(
-      {
-        ok: false,
-        error: "We could not send your details right now. Please try again, or email contact@techclear.org.",
-      },
-      502,
-    );
-  }
-
-  return json({ ok: true }, 200);
+  console.error(`${tag} ${label} was NOT stored: HubSpot and the Resend email both failed.`);
+  return json(
+    {
+      ok: false,
+      error: "We could not send your details right now. Please try again, or email contact@techclear.org.",
+    },
+    502,
+  );
 }

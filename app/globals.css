@@ -17,6 +17,79 @@ html {
   text-wrap: balance;
 }
 
+/* Hero ambient motion (transform/opacity only; stopped for reduced motion) */
+@keyframes hero-drift-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-6%, 8%, 0) scale(1.08); }
+  100% { transform: translate3d(4%, -4%, 0) scale(0.96); }
+}
+@keyframes hero-drift-b {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(8%, -6%, 0) scale(1.12); }
+  100% { transform: translate3d(-4%, 5%, 0) scale(1); }
+}
+@keyframes hero-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes hero-beam-x {
+  0%   { transform: translateX(-20vw); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateX(110vw); opacity: 0; }
+}
+@keyframes hero-beam-y {
+  0%   { transform: translateY(-30vh); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+@keyframes hero-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes hero-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(3px); }
+}
+
+.hero-drift-a { animation: hero-drift-a 22s ease-in-out infinite alternate; }
+.hero-drift-b { animation: hero-drift-b 28s ease-in-out infinite alternate; }
+.hero-spin    { animation: hero-spin 90s linear infinite; }
+.hero-beam-x  { animation: hero-beam-x 7s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.hero-beam-y  { animation: hero-beam-y 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.hero-marquee { animation: hero-marquee 40s linear infinite; }
+.hero-bob     { animation: hero-bob 1.8s ease-in-out infinite; }
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* /bootcamp falling lines (components/bootcamp/DataStream.tsx) */
+@keyframes data-stream-fall {
+  0%   { transform: translate3d(0, -50%, 0); opacity: 0; }
+  50%  { opacity: 0.8; }
+  100% { transform: translate3d(0, 120%, 0); opacity: 0; }
+}
+.data-stream-line {
+  opacity: 0;
+  animation-name: data-stream-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .data-stream-line { animation: none; opacity: 0.35; }
+}
+
+/* Hero animations rest while the hero is off screen (set by Hero.tsx) */
+.hero[data-paused] :is(.hero-drift-a, .hero-drift-b, .hero-spin, .hero-beam-x, .hero-beam-y, .hero-marquee, .hero-bob) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift-a, .hero-drift-b, .hero-spin, .hero-marquee, .hero-bob { animation: none; }
+  .hero-beam-x, .hero-beam-y { animation: none; opacity: 0; }
+}
+
 /* Micro-animations */
 .hover-underline-animation {
   display: inline-block;
