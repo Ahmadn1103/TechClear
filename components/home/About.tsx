@@ -31,7 +31,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="md:col-span-5"
           >
-            <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-full border-4 border-[#211FFC] bg-[#0a0a0a]">
+            <div className="relative mx-auto aspect-square w-full max-w-64 overflow-hidden rounded-full border-4 border-[#211FFC] bg-[#0a0a0a]">
               {FOUNDER.photoSrc ? (
                 <Image
                   src={FOUNDER.photoSrc}
