@@ -31,7 +31,7 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="md:col-span-5"
           >
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden border border-white/15 bg-[#0a0a0a]">
+            <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-full border-4 border-[#211FFC] bg-[#0a0a0a]">
               {FOUNDER.photoSrc ? (
                 <Image
                   src={FOUNDER.photoSrc}
@@ -50,10 +50,6 @@ export default function About() {
                   </span>
                 </div>
               )}
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-1 bg-[#211FFC]"
-              />
             </div>
           </motion.div>
 
