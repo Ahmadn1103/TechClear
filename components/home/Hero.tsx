@@ -145,7 +145,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
               >
-                Tech Clear helps startups, small businesses and local businesses in the DMV automate the manual work that
+                Tech Clear helps startups, small businesses and local businesses automate the manual work that
                 eats up their week, so you get your time back, spend less and make fewer mistakes.
               </motion.p>
 
